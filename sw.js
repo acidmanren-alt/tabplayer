@@ -7,7 +7,7 @@
 //   取れたファイルは保存しておき、オフラインのときだけ保存分を使う。
 // ※曲データはここでは扱わない(曲は IndexedDB に保存している)。
 
-const CACHE = "tabplayer-v3";
+const CACHE = "tabplayer-v4";
 
 // オフラインでも開けるように、最初に保存しておくファイル
 const APP_FILES = [
