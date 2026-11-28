@@ -1,0 +1,110 @@
+{
+  "format": "tabplayer-song",
+  "version": 1,
+  "title": "Sample Guitar Arpeggio",
+  "artist": "Original (copyright free)",
+  "bpm": 84,
+  "timeSignature": [4, 4],
+  "parts": [
+    {
+      "name": "Guitar",
+      "instrument": "guitar",
+      "tuning": ["E4", "B3", "G3", "D3", "A2", "E2"],
+      "measures": [
+        {
+          "chords": [{ "beat": 0, "name": "C" }],
+          "notes": [
+            { "beat": 0,   "len": 0.5, "string": 5, "fret": 3 },
+            { "beat": 0.5, "len": 0.5, "string": 4, "fret": 2 },
+            { "beat": 1,   "len": 0.5, "string": 3, "fret": 0 },
+            { "beat": 1.5, "len": 0.5, "string": 2, "fret": 1 },
+            { "beat": 2,   "len": 0.5, "string": 1, "fret": 0 },
+            { "beat": 2.5, "len": 0.5, "string": 2, "fret": 1 },
+            { "beat": 3,   "len": 0.5, "string": 3, "fret": 0 },
+            { "beat": 3.5, "len": 0.5, "string": 4, "fret": 2 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "Am" }],
+          "notes": [
+            { "beat": 0,   "len": 0.5, "string": 5, "fret": 0 },
+            { "beat": 0.5, "len": 0.5, "string": 4, "fret": 2 },
+            { "beat": 1,   "len": 0.5, "string": 3, "fret": 2 },
+            { "beat": 1.5, "len": 0.5, "string": 2, "fret": 1 },
+            { "beat": 2,   "len": 0.5, "string": 1, "fret": 0 },
+            { "beat": 2.5, "len": 0.5, "string": 2, "fret": 1 },
+            { "beat": 3,   "len": 0.5, "string": 3, "fret": 2 },
+            { "beat": 3.5, "len": 0.5, "string": 4, "fret": 2 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "Dm" }],
+          "notes": [
+            { "beat": 0,   "len": 0.5, "string": 4, "fret": 0 },
+            { "beat": 0.5, "len": 0.5, "string": 3, "fret": 2 },
+            { "beat": 1,   "len": 0.5, "string": 2, "fret": 3 },
+            { "beat": 1.5, "len": 0.5, "string": 1, "fret": 1 },
+            { "beat": 2,   "len": 0.5, "string": 2, "fret": 3 },
+            { "beat": 2.5, "len": 0.5, "string": 3, "fret": 2 },
+            { "beat": 3,   "len": 0.5, "string": 4, "fret": 0 },
+            { "beat": 3.5, "len": 0.5, "string": 3, "fret": 2 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "G" }],
+          "notes": [
+            { "beat": 0,   "len": 0.5, "string": 6, "fret": 3 },
+            { "beat": 0.5, "len": 0.5, "string": 5, "fret": 2 },
+            { "beat": 1,   "len": 0.5, "string": 4, "fret": 0 },
+            { "beat": 1.5, "len": 0.5, "string": 3, "fret": 0 },
+            { "beat": 2,   "len": 2,   "string": 1, "fret": 3 },
+            { "beat": 2,   "len": 2,   "string": 2, "fret": 0 },
+            { "beat": 2,   "len": 2,   "string": 6, "fret": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bass",
+      "instrument": "bass",
+      "tuning": ["G2", "D2", "A1", "E1"],
+      "measures": [
+        {
+          "chords": [{ "beat": 0, "name": "C" }],
+          "notes": [
+            { "beat": 0, "len": 1, "string": 3, "fret": 3 },
+            { "beat": 1, "len": 1, "string": 3, "fret": 3 },
+            { "beat": 2, "len": 1, "string": 2, "fret": 5 },
+            { "beat": 3, "len": 1, "string": 3, "fret": 3 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "Am" }],
+          "notes": [
+            { "beat": 0, "len": 1, "string": 3, "fret": 0 },
+            { "beat": 1, "len": 1, "string": 3, "fret": 0 },
+            { "beat": 2, "len": 1, "string": 4, "fret": 5 },
+            { "beat": 3, "len": 1, "string": 3, "fret": 0 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "Dm" }],
+          "notes": [
+            { "beat": 0, "len": 1, "string": 2, "fret": 0 },
+            { "beat": 1, "len": 1, "string": 2, "fret": 0 },
+            { "beat": 2, "len": 1, "string": 3, "fret": 5 },
+            { "beat": 3, "len": 1, "string": 2, "fret": 0 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "G" }],
+          "notes": [
+            { "beat": 0, "len": 1, "string": 4, "fret": 3 },
+            { "beat": 1, "len": 1, "string": 4, "fret": 3 },
+            { "beat": 2, "len": 2, "string": 4, "fret": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "format": "tabplayer-song",
+  "version": 1,
+  "title": "Sample Bass Groove",
+  "artist": "Original (copyright free)",
+  "bpm": 96,
+  "timeSignature": [4, 4],
+  "parts": [
+    {
+      "name": "Bass",
+      "instrument": "bass",
+      "tuning": ["G2", "D2", "A1", "E1"],
+      "measures": [
+        {
+          "chords": [{ "beat": 0, "name": "Am" }],
+          "notes": [
+            { "beat": 0,   "len": 1,   "string": 3, "fret": 0 },
+            { "beat": 1,   "len": 0.5, "string": 3, "fret": 0 },
+            { "beat": 1.5, "len": 0.5, "string": 3, "fret": 0 },
+            { "beat": 2,   "len": 1,   "string": 1, "fret": 2 },
+            { "beat": 3,   "len": 0.5, "string": 2, "fret": 2 },
+            { "beat": 3.5, "len": 0.5, "string": 3, "fret": 2 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "F" }],
+          "notes": [
+            { "beat": 0,   "len": 1,   "string": 4, "fret": 1 },
+            { "beat": 1,   "len": 0.5, "string": 4, "fret": 1 },
+            { "beat": 1.5, "len": 0.5, "string": 4, "fret": 1 },
+            { "beat": 2,   "len": 1,   "string": 2, "fret": 3 },
+            { "beat": 3,   "len": 0.5, "string": 3, "fret": 3 },
+            { "beat": 3.5, "len": 0.5, "string": 4, "fret": 3 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "C" }],
+          "notes": [
+            { "beat": 0,   "len": 1,   "string": 3, "fret": 3 },
+            { "beat": 1,   "len": 0.5, "string": 3, "fret": 3 },
+            { "beat": 1.5, "len": 0.5, "string": 3, "fret": 3 },
+            { "beat": 2,   "len": 1,   "string": 1, "fret": 5 },
+            { "beat": 3,   "len": 0.5, "string": 2, "fret": 5 },
+            { "beat": 3.5, "len": 0.5, "string": 3, "fret": 5 }
+          ]
+        },
+        {
+          "chords": [{ "beat": 0, "name": "G" }, { "beat": 2, "name": "E" }],
+          "notes": [
+            { "beat": 0,   "len": 1,   "string": 4, "fret": 3 },
+            { "beat": 1,   "len": 1,   "string": 2, "fret": 5 },
+            { "beat": 2,   "len": 1,   "string": 4, "fret": 0 },
+            { "beat": 3,   "len": 0.5, "string": 4, "fret": 2 },
+            { "beat": 3.5, "len": 0.5, "string": 4, "fret": 4 }
+          ]
+        }
+      ]
+    }
+  ]
+}
