@@ -153,7 +153,8 @@ const AudioEngine = (() => {
   }
 
   // 1音を、指定時刻に鳴らす予約をする
-  function scheduleNote(midi, isBass, startTime, endTime) {
+  // opts.ghost: ゴーストノート(弦をミュートして「ッ」と鳴らす短い音) / opts.accent: アクセント(少し強く)
+  function scheduleNote(midi, isBass, startTime, endTime, opts = {}) {
     const tn = TONES[tone];
     const t = tn[isBass ? "bass" : "guitar"];
     const { buffer, rate } = makePluck(midi, isBass);
@@ -169,7 +170,9 @@ const AudioEngine = (() => {
     filter.frequency.exponentialRampToValueAtTime(t.cutoff * 0.45, startTime + 0.5);
 
     const gain = ctx.createGain();
-    const volume = isBass ? 0.9 : 0.45;
+    let volume = isBass ? 0.9 : 0.45;
+    if (opts.ghost) volume *= 0.5;
+    if (opts.accent) volume = Math.min(1, volume * 1.2);
     const release = 0.06; // 指で弦を止めたときの消え方
     const attackEnd = Math.min(startTime + tn.attack, endTime);
     gain.gain.setValueAtTime(0, startTime);
@@ -189,13 +192,14 @@ const AudioEngine = (() => {
   // 曲データ → 鳴らす音の一覧に変換
   // 同じ弦で次の音が鳴ったら前の音は止まる(本物の弦と同じ)
   function buildEvents(song, part) {
-    const beatsPerMeasure = song.timeSignature[0];
+    const starts = measureStarts(song); // 小節ごとの開始位置(途中で拍子が変わっても正しく数える)
     const events = [];
     part.measures.forEach((m, mi) => {
       for (const n of m.notes) {
-        const midi = noteNameToMidi(part.tuning[n.string - 1]) + n.fret;
-        const beat = mi * beatsPerMeasure + n.beat;
-        events.push({ beat, end: beat + n.len, midi, string: n.string, isBass: part.instrument === "bass" });
+        const midi = noteNameToMidi(part.tuning[n.string - 1]) + (n.fret || 0);
+        const beat = starts[mi] + n.beat;
+        events.push({ beat, end: beat + n.len, midi, string: n.string, isBass: part.instrument === "bass",
+                      ghost: !!n.ghost, accent: !!n.accent });
       }
     });
     events.sort((a, b) => a.beat - b.beat);
@@ -218,7 +222,10 @@ const AudioEngine = (() => {
     while (state.index < ev.length && timeAt(ev[state.index].beat) < horizon) {
       const e = ev[state.index++];
       const midi = e.midi + (state.octaveUp ? 12 : 0);
-      scheduleNote(midi, e.isBass, timeAt(e.beat), timeAt(e.end));
+      const start = timeAt(e.beat);
+      // ゴーストノートは長さに関係なく、ごく短く鳴らす
+      const end = e.ghost ? Math.min(start + 0.04, timeAt(e.end)) : timeAt(e.end);
+      scheduleNote(midi, e.isBass, start, end, { ghost: e.ghost, accent: e.accent });
     }
     if (beatAt(ctx.currentTime) >= state.endBeat) {
       stop();
@@ -233,7 +240,7 @@ const AudioEngine = (() => {
     await ensureContext();
     stop();
     state.events = buildEvents(song, part);
-    state.endBeat = measureCount(song) * song.timeSignature[0];
+    state.endBeat = measureStarts(song).at(-1);
     state.bpm = bpm;
     state.anchorBeat = fromBeat;
     state.anchorTime = ctx.currentTime + 0.1; // 少しだけ余裕をもって開始

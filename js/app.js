@@ -159,9 +159,11 @@ const BPM_MAX = 240;
 // 曲を開いたときに操作部分を準備する(openSong から呼ぶ)
 function setupControls(song) {
   stopPlayback();
+  current.starts = measureStarts(song); // 各小節の開始位置(拍)
   startSelect.replaceChildren();
   for (let i = 0; i < measureCount(song); i++) {
-    startSelect.append(new Option(`${i + 1}小節目`, String(i)));
+    const label = measureLabel(song, i);
+    startSelect.append(new Option(`${i + 1}小節目${label ? " " + label : ""}`, String(i)));
   }
   setBpm(song.bpm);
   positionEl.textContent = `- / ${measureCount(song)}`;
@@ -227,7 +229,7 @@ async function startPlayback(fromMeasure) {
   await AudioEngine.play({
     song,
     part: song.parts[current.partIndex],
-    fromBeat: fromMeasure * song.timeSignature[0],
+    fromBeat: measureStarts(song)[fromMeasure],
     bpm: current.bpm,
     onEnd: stopPlayback, // 曲の最後まで行ったら止める
   });
@@ -251,7 +253,7 @@ function updatePosition() {
   const beat = AudioEngine.currentBeat();
   if (beat === null) return; // 止まったら更新終了
   const song = current.song;
-  const measure = Math.min(measureCount(song) - 1, Math.floor(beat / song.timeSignature[0]));
+  const measure = measureAtBeat(current.starts, beat);
   if (measure !== current.playingMeasure) {
     positionEl.textContent = `${measure + 1} / ${measureCount(song)}`;
     highlightMeasure(measure);
