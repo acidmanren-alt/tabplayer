@@ -72,6 +72,13 @@ const AudioEngine = (() => {
   // ※iPhone では、タップの直後に「待ち」をはさまずに呼ぶ必要があるので、この関数の最初の部分は同期処理にしてある
   async function ensureContext() {
     unlockSilentMode();
+    // iPhone では、ファイル選択などで一度アプリの外に出ると、音の仕組みが「眠ったまま」(interrupted / suspended)になり、
+    // 起こそうとしても戻らないことがある。眠っていたら捨てて、このタップの中で新しく作り直す。
+    if (ctx && ctx.state !== "running") {
+      try { ctx.close(); } catch (e) { /* すでに閉じている */ }
+      ctx = null;
+      bufferCache.clear();
+    }
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       // コンプレッサー:大きすぎる音を抑えて、スマホのスピーカーでも割れにくくする
@@ -82,8 +89,23 @@ const AudioEngine = (() => {
       master.gain.value = 0.7;
       master.connect(comp).connect(ctx.destination);
     }
-    if (ctx.state !== "running") await ctx.resume();
+    if (ctx.state !== "running") {
+      // 起動に2秒以上かかったら、あきらめて理由を伝える(ずっと待ち続けて「進まない」状態にしない)
+      await Promise.race([
+        ctx.resume(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 2000)),
+      ]).catch(() => {});
+      if (ctx.state !== "running") throw new Error("音を出す準備ができませんでした");
+    }
   }
+
+  // アプリが裏に回ったら(ファイル選択・ホームに戻るなど)、再生を止めておく
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.playing) {
+      stop();
+      if (state.onEnd) state.onEnd();
+    }
+  });
 
   const midiToFreq = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
 

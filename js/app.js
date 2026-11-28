@@ -181,7 +181,17 @@ document.getElementById("bpm-down").addEventListener("click", () => setBpm(curre
 document.getElementById("bpm-up").addEventListener("click", () => setBpm(current.bpm + 1));
 bpmSlider.addEventListener("input", () => setBpm(Number(bpmSlider.value)));
 
-octaveCheck.addEventListener("change", () => AudioEngine.setOctaveUp(octaveCheck.checked));
+// 「1オクターブ上」:スマホ・タブレット(指で操作する端末)では最初からオン。選んだ状態はブラウザに覚えておく
+// (スマホのスピーカーは低い音がほとんど出ないため。ベースの4弦の低い音は 40〜60Hz しかない)
+try {
+  const saved = localStorage.getItem("octaveUp");
+  octaveCheck.checked = saved !== null ? saved === "1" : matchMedia("(pointer: coarse)").matches;
+} catch (e) { /* 読めなければ初期状態のまま */ }
+AudioEngine.setOctaveUp(octaveCheck.checked);
+octaveCheck.addEventListener("change", () => {
+  AudioEngine.setOctaveUp(octaveCheck.checked);
+  try { localStorage.setItem("octaveUp", octaveCheck.checked ? "1" : "0"); } catch (e) { /* 無視 */ }
+});
 
 // 音色の選択。選んだものはこのブラウザに覚えておく(次に開いたときもそのまま)
 const toneSelect = document.getElementById("tone-select");
@@ -226,13 +236,20 @@ let rafId = null; // 画面更新の予約番号(二重に動かないように�
 
 async function startPlayback(fromMeasure) {
   const song = current.song;
-  await AudioEngine.play({
-    song,
-    part: song.parts[current.partIndex],
-    fromBeat: measureStarts(song)[fromMeasure],
-    bpm: current.bpm,
-    onEnd: stopPlayback, // 曲の最後まで行ったら止める
-  });
+  try {
+    await AudioEngine.play({
+      song,
+      part: song.parts[current.partIndex],
+      fromBeat: measureStarts(song)[fromMeasure],
+      bpm: current.bpm,
+      onEnd: stopPlayback, // 曲の最後まで行ったら止める
+    });
+  } catch (e) {
+    // 何も起きないままにせず、どうすればいいかを伝える
+    stopPlayback();
+    alert("音を出す準備ができませんでした。\nもう一度 ▶ を押してください。\nそれでも鳴らないときは、アプリを一度閉じて開き直してください。\n\n(詳しい理由: " + e.message + ")");
+    return;
+  }
   playBtn.textContent = "■";
   playBtn.setAttribute("aria-label", "停止");
   current.playingMeasure = null;
