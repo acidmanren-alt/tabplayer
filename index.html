@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- スマホで等倍表示にする。viewport-fit=cover は iPhone の画面端まで使う設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2430">
+  <title>TAB Player</title>
+  <!-- PWA(ホーム画面に追加してアプリのように使う)の設定 -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="TAB Player">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 画面1:曲一覧 -->
+  <section id="screen-list" class="screen">
+    <header class="topbar">
+      <h1>TAB Player</h1>
+    </header>
+    <main class="content">
+      <!-- 本物のファイル選択欄は見た目が選べないので隠し、ボタンから呼び出す -->
+      <input id="file-input" type="file" accept=".json,application/json" multiple hidden>
+      <button id="btn-import" class="btn primary">＋ 曲を読み込む</button>
+      <div id="message" class="message" hidden></div>
+      <ul id="song-list" class="song-list"></ul>
+      <p id="empty-message" class="empty" hidden>まだ曲がありません。<br>曲データ(.json)を読み込んでください。</p>
+    </main>
+  </section>
+
+  <!-- 画面2:譜面(プレイヤー)。最初は隠しておく -->
+  <section id="screen-player" class="screen" hidden>
+    <header class="topbar">
+      <button id="btn-back" class="btn">← 一覧</button>
+      <h1 id="song-title">曲名</h1>
+    </header>
+    <main class="content">
+      <p id="song-info" class="song-info"></p>
+      <!-- パート切り替え(ベース/ギター)。パートが1つだけの曲では隠す -->
+      <div id="part-tabs" class="part-tabs" role="tablist"></div>
+      <div id="tab-area" class="tab-area"></div>
+    </main>
+    <footer id="controls" class="controls">
+      <!-- いつも見えている行:再生・位置・テンポ・設定ボタン -->
+      <div class="controls-main">
+        <button id="btn-play" class="btn primary play-btn" aria-label="再生">▶</button>
+        <span id="position" class="position">-</span>
+        <div class="bpm-group">
+          <button id="bpm-down" class="btn small" aria-label="テンポを下げる">−</button>
+          <span class="bpm-box"><output id="bpm-value" class="bpm-value">100</output><span class="bpm-unit">BPM</span></span>
+          <button id="bpm-up" class="btn small" aria-label="テンポを上げる">＋</button>
+        </div>
+        <button id="btn-more" class="btn small more-btn" aria-expanded="false" aria-controls="controls-more" aria-label="設定を開く">⚙</button>
+      </div>
+      <!-- たためる部分:スマホでは⚙ボタンで開閉。広い画面ではいつも表示 -->
+      <div id="controls-more" class="controls-more">
+        <input id="bpm-slider" type="range" min="30" max="240" step="1" class="bpm-slider" aria-label="テンポ">
+        <div class="controls-row">
+          <label class="field">開始 <select id="start-measure"></select></label>
+          <label class="field">音色 <select id="tone-select"></select></label>
+        </div>
+        <div class="controls-row">
+          <label class="check"><input id="auto-scroll" type="checkbox" checked> 自動スクロール</label>
+          <label class="check"><input id="octave-up" type="checkbox"> 1オクターブ上(スマホ用)</label>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- 読み込む順番が大事:app.js は他のファイルの関数を使うので最後 -->
+  <script src="js/song.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tab-render.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
