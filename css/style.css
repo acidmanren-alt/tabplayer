@@ -1,0 +1,173 @@
+/* ===== 色などの共通設定(ここを変えると全体の色が変わる) ===== */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --accent: #2f6fde;
+  --border: #d9dde3;
+  --highlight: #fff1b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181e;
+    --surface: #1f2430;
+    --text: #e8eaee;
+    --muted: #9aa1ad;
+    --accent: #6b9cff;
+    --border: #343a46;
+    --highlight: #4a4120;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  /* iPhone のノッチやホームバーに文字が隠れないようにする */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.screen { min-height: 100vh; display: flex; flex-direction: column; }
+.screen[hidden] { display: none; }
+
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+}
+.topbar h1 { font-size: 1.2rem; margin: 0; }
+
+.content { flex: 1; padding: 16px; }
+
+.btn {
+  font: inherit;
+  min-height: 44px;            /* 指でタップしやすい高さ */
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.song-list { list-style: none; padding: 0; margin: 16px 0 0; }
+.empty { color: var(--muted); text-align: center; margin-top: 48px; line-height: 1.8; }
+
+/* TAB譜の置き場所。小節を「最低260px幅」で並べ、画面が広ければ横に複数並ぶ */
+.tab-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 4px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+}
+
+.controls {
+  position: sticky; bottom: 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* ===== ステップ2:お知らせ・曲一覧 ===== */
+.message {
+  margin-top: 12px; padding: 10px 12px;
+  border-radius: 10px; font-size: 0.9rem; line-height: 1.6;
+  white-space: pre-wrap;
+}
+.message.ok { background: #e6f4ea; color: #1e5e2f; }
+.message.error { background: #fdecea; color: #8a1c13; }
+@media (prefers-color-scheme: dark) {
+  .message.ok { background: #1d3524; color: #a7e0b5; }
+  .message.error { background: #3d1f1c; color: #f3b3ab; }
+}
+
+.song-item {
+  display: flex; align-items: stretch; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  padding: 6px;
+}
+.song-open {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  font: inherit; text-align: left;
+  background: none; border: none; color: var(--text);
+  padding: 8px 10px; cursor: pointer; border-radius: 8px;
+}
+.song-open:active { background: var(--bg); }
+.song-name { font-weight: 600; font-size: 1.05rem; }
+.song-meta { color: var(--muted); font-size: 0.85rem; }
+.song-delete { align-self: center; color: #c0392b; }
+
+.song-info { color: var(--muted); margin: 0 0 12px; font-size: 0.9rem; }
+
+/* ===== ステップ3:パート切り替え・TAB譜 ===== */
+.part-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.part-tabs[hidden] { display: none; }
+.part-tab {
+  font: inherit; min-height: 40px; padding: 6px 14px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); cursor: pointer;
+}
+.part-tab[aria-selected="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+.measure { width: 100%; height: auto; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.measure-bg { fill: transparent; }
+.measure.playing .measure-bg { fill: var(--highlight); }
+.string-line { stroke: var(--muted); stroke-width: 0.8; }
+.bar-line { stroke: var(--text); stroke-width: 1.2; }
+.beat-line { stroke: var(--border); stroke-width: 0.6; stroke-dasharray: 2 2; }
+.measure-number { fill: var(--muted); font-size: 9px; }
+.chord { fill: var(--accent); font-size: 12px; font-weight: 700; }
+.note-bg { fill: var(--surface); }
+.measure.playing .note-bg { fill: var(--highlight); }
+.note { fill: var(--text); font-size: 12px; font-weight: 600; text-anchor: middle; font-family: ui-monospace, Menlo, monospace; }
+
+/* ===== 再生の操作部分 ===== */
+.controls { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px; }
+.controls-main { display: flex; align-items: center; gap: 8px; }
+.play-btn { width: 56px; padding: 0; font-size: 1.3rem; font-weight: 700; }
+.position { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; min-width: 3.5em; }
+.bpm-group { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.bpm-box { display: flex; flex-direction: column; align-items: center; min-width: 3.2em; line-height: 1.1; }
+.bpm-value { font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.bpm-unit { font-size: 0.65rem; color: var(--muted); }
+.btn.small { min-width: 44px; padding: 4px 10px; font-size: 1.1rem; }
+.more-btn[aria-expanded="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+.controls-more { display: none; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px solid var(--border); }
+.controls.open .controls-more { display: flex; }
+.controls-row { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.bpm-slider { width: 100%; accent-color: var(--accent); }
+.field { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.field select { font: inherit; color: var(--text); min-height: 40px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
+.check { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+/* 広い画面(iPad・Mac)では、たたまずに全部を1〜2行で表示する */
+@media (min-width: 768px) {
+  .controls { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .controls-main { flex: 0 0 auto; }
+  .more-btn { display: none; }
+  .controls-more { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 20px; flex: 1; border-top: none; padding-top: 0; }
+  .bpm-slider { width: 180px; }
+}
+
+/* ===== ステップ5:開始小節の目印・タップしたときの反応 ===== */
+.measure.start-mark .bar-start { stroke: var(--accent); stroke-width: 4; }
+.measure:hover .measure-bg { fill: var(--bg); }
+.measure.playing:hover .measure-bg { fill: var(--highlight); }
+.measure .measure-bg { transition: fill 0.08s; }
