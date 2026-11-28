@@ -171,3 +171,10 @@ body {
 .measure:hover .measure-bg { fill: var(--bg); }
 .measure.playing:hover .measure-bg { fill: var(--highlight); }
 .measure .measure-bg { transition: fill 0.08s; }
+
+/* ===== 練習曲対応:セクション名・拍子・ゴースト・アクセント・スライド ===== */
+.section-label { fill: var(--text); font-size: 12px; font-weight: 800; }
+.meter { fill: var(--accent); font-size: 10px; font-weight: 700; text-anchor: end; }
+.note.ghost { fill: var(--muted); }
+.accent { fill: var(--text); font-size: 10px; font-weight: 700; text-anchor: middle; }
+.slide { stroke: var(--text); stroke-width: 1.3; }
