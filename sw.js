@@ -7,7 +7,7 @@
 //   取れたファイルは保存しておき、オフラインのときだけ保存分を使う。
 // ※曲データはここでは扱わない(曲は IndexedDB に保存している)。
 
-const CACHE = "tabplayer-v2";
+const CACHE = "tabplayer-v3";
 
 // オフラインでも開けるように、最初に保存しておくファイル
 const APP_FILES = [
@@ -49,7 +49,9 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.includes("/samples/")) return;
 
   event.respondWith(
-    fetch(req)
+    // cache: "no-cache" = ブラウザ内の一時保存(GitHub は約10分保存させる)を使わず、毎回「新しい版がないか」をサーバーに確かめる。
+    // 変わっていなければ中身は送られてこないので、通信量はほとんど増えない。
+    fetch(req.url, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
